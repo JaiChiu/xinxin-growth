@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>芯芯身高成長紀錄</title>
+<style>
+:root{
+  --bg:#FBF7F6; --card:#FFFFFF; --ink:#33272C; --ink2:#6E5E65; --muted:#9C8B92;
+  --line:#EBE0E3; --grid:#F1E8EA;
+  --accent:#B04A73; --accent-soft:#F5E3EA;
+  --blue:#3D6FB8; --ochre:#9A6B22;
+  --band1:#F6EDF0; --band2:#EFDFE5; --band3:#E7D0DA;
+  --gene:#EDE7F3;
+  --shadow:0 1px 3px rgba(51,39,44,.06),0 4px 16px rgba(51,39,44,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1B1518; --card:#231B1F; --ink:#F0E6EA; --ink2:#BCA9B1; --muted:#8A767E;
+    --line:#3A2F34; --grid:#2E2429;
+    --accent:#C76B92; --accent-soft:#3A2530;
+    --blue:#5B8FE0; --ochre:#BB8A3C;
+    --band1:#291F24; --band2:#31242B; --band3:#3B2A33;
+    --gene:#2B2432;
+    --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#FBF7F6; --card:#FFFFFF; --ink:#33272C; --ink2:#6E5E65; --muted:#9C8B92;
+  --line:#EBE0E3; --grid:#F1E8EA;
+  --accent:#B04A73; --accent-soft:#F5E3EA;
+  --blue:#3D6FB8; --ochre:#9A6B22;
+  --band1:#F6EDF0; --band2:#EFDFE5; --band3:#E7D0DA;
+  --gene:#EDE7F3;
+  --shadow:0 1px 3px rgba(51,39,44,.06),0 4px 16px rgba(51,39,44,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#1B1518; --card:#231B1F; --ink:#F0E6EA; --ink2:#BCA9B1; --muted:#8A767E;
+  --line:#3A2F34; --grid:#2E2429;
+  --accent:#C76B92; --accent-soft:#3A2530;
+  --blue:#5B8FE0; --ochre:#BB8A3C;
+  --band1:#291F24; --band2:#31242B; --band3:#3B2A33;
+  --gene:#2B2432;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px; margin:0 auto; padding:28px 18px 64px}
+header{margin:20px 0 28px}
+.eyebrow{font-size:12px; letter-spacing:.18em; color:var(--accent); font-weight:600; text-transform:uppercase}
+h1{
+  font-family:"Songti TC","Noto Serif TC",serif; font-weight:700;
+  font-size:clamp(26px,6vw,34px); margin:6px 0 4px; text-wrap:balance; line-height:1.3;
+}
+.sub{color:var(--ink2); font-size:14px; margin:0}
+h2{
+  font-family:"Songti TC","Noto Serif TC",serif; font-weight:700;
+  font-size:20px; margin:0 0 4px; text-wrap:balance;
+}
+.sect{margin-top:36px}
+.sect > .lede{color:var(--ink2); font-size:14px; margin:0 0 14px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 12px 12px; box-shadow:var(--shadow); min-width:0}
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){grid-column:1/-1}
+}
+.stat .k{font-size:12px; color:var(--muted); letter-spacing:.04em}
+.stat .v{
+  font-size:clamp(20px,5.4vw,28px); font-weight:700; margin-top:2px;
+  font-variant-numeric:tabular-nums; color:var(--accent); line-height:1.25;
+}
+.stat .v small{font-size:.55em; font-weight:600; color:var(--ink2)}
+.stat .d{font-size:11.5px; color:var(--muted); margin-top:2px}
+.chart-card{padding:16px 8px 8px; position:relative}
+.chart-card h3{font-size:14px; font-weight:600; margin:0 14px 2px; color:var(--ink)}
+.chart-card .note{font-size:12px; color:var(--muted); margin:0 14px 8px}
+.chart-box{position:relative}
+svg{display:block; width:100%; height:auto}
+.tip{
+  position:absolute; pointer-events:none; opacity:0; transition:opacity .12s;
+  background:var(--ink); color:var(--bg); font-size:12px; line-height:1.5;
+  padding:6px 10px; border-radius:8px; white-space:nowrap; z-index:5;
+  font-variant-numeric:tabular-nums; transform:translate(-50%,-115%);
+}
+@media (prefers-reduced-motion: reduce){ .tip{transition:none} }
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px 14px 10px; font-size:12.5px; color:var(--ink2)}
+.legend .it{display:inline-flex; align-items:center; gap:6px}
+.sw{width:14px; height:0; border-top:3px solid; border-radius:2px}
+.sw.dash{border-top-style:dashed}
+.sw.fill{width:14px; height:12px; border:none; border-radius:3px}
+p.body{font-size:15px; margin:10px 0; max-width:62ch}
+p.body b{color:var(--accent)}
+table{width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px; text-align:right; border-bottom:1px solid var(--line)}
+th{font-size:12px; color:var(--muted); font-weight:600; letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left}
+td.a{color:var(--blue); font-weight:600}
+td.b{color:var(--ochre); font-weight:600}
+tr.hl td{background:var(--accent-soft)}
+.tbl-wrap{overflow-x:auto; padding:4px 14px 12px}
+.pill{
+  display:inline-block; font-size:11.5px; font-weight:600; padding:1px 9px;
+  border-radius:99px; background:var(--accent-soft); color:var(--accent); letter-spacing:.03em;
+}
+.gene-card{padding:18px; display:grid; gap:4px}
+.gene-bar{position:relative; height:54px; margin-top:10px}
+.care{display:grid; gap:10px; grid-template-columns:1fr 1fr}
+.care .item{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; box-shadow:var(--shadow)}
+.care .item .t{font-weight:600; font-size:14px}
+.care .item .d{font-size:13px; color:var(--ink2); margin-top:2px}
+@media (max-width:520px){ .care{grid-template-columns:1fr} }
+details{margin-top:14px; font-size:14px}
+summary{cursor:pointer; color:var(--ink2); font-size:13.5px}
+summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+footer{margin-top:44px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted)}
+footer p{margin:4px 0}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Growing Up · 成長紀錄</div>
+  <h1>芯芯的身高成長曲線</h1>
+  <p class="sub">芯芯 · 目前 9 歲 2 個月(小三畢業)</p>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <div class="k">目前身高</div>
+    <div class="v">124.0<small> cm</small></div>
+    <div class="d">2026/07/25 量測</div>
+  </div>
+  <div class="stat">
+    <div class="k">近 8 個月長高</div>
+    <div class="v">+5.9<small> cm</small></div>
+    <div class="d">2025/11 至今</div>
+  </div>
+  <div class="stat">
+    <div class="k">百分位動向</div>
+    <div class="v" style="font-size:clamp(16px,4.4vw,22px)">P2 → P5</div>
+    <div class="d">持續追趕中(CDC 標準)</div>
+  </div>
+</div>
+
+<section class="sect">
+  <h2>一、生長曲線:她正在追趕</h2>
+  <p class="lede">粉色帶是同齡女孩的身高分布(美國 CDC 標準),深粉線是芯芯的 20 次實測。點一下或滑過曲線可以看每次量測的數字。</p>
+  <div class="card chart-card">
+    <h3>身高 × 年齡(6 歲 ~ 9 歲 2 個月)</h3>
+    <p class="note">帶狀範圍由淺至深:P3–P97 / P10–P90 / P25–P75;中間虛線為中位數 P50</p>
+    <div class="chart-box" id="c1box"><div class="tip" id="tip1"></div></div>
+    <div class="legend">
+      <span class="it"><span class="sw" style="border-color:var(--accent)"></span>芯芯實測</span>
+      <span class="it"><span class="sw dash" style="border-color:var(--muted)"></span>同齡中位數 P50</span>
+      <span class="it"><span class="sw fill" style="background:var(--band2)"></span>同齡分布帶</span>
+    </div>
+  </div>
+  <p class="body">重點看<b>她的線和粉色帶的相對位置</b>:小一入學時貼著帶子的最下緣(約 P2–P5),2025 年 11 月開始密集追蹤後,曲線明顯變陡 —— 8 個月長了 5.9 cm(換算年速率約 8.9 cm/年,遠高於這個年紀平均的 5–6 cm/年),百分位從谷底的 P1.8 一路爬回 P5.2。這種「往帶子中間靠」的走勢,就是醫學上說的<b>追趕生長(catch-up growth)</b>,是很好的訊號。</p>
+  <p class="body" style="font-size:13px;color:var(--ink2)">※ 本頁百分位以美國 CDC 女孩曲線計算,數值偏嚴格;診所用台灣生長曲線評估約在 P10–15,兩者看的「爬升趨勢」是一致的。</p>
+</section>
+
+<section class="sect">
+  <h2>二、往後會長到多高?</h2>
+  <p class="lede">以爸爸 180 cm、媽媽 157 cm 計算,遺傳目標身高(target height)是 <b>162 cm</b>,正常落點範圍 155.5–168.5 cm。下面用兩種情境往前推:</p>
+  <div class="card chart-card">
+    <h3>預估曲線(9 歲 ~ 18 歲)</h3>
+    <p class="note">實線為已發生的實測;虛線為兩種情境的推估,滑過可看各歲數數值</p>
+    <div class="chart-box" id="c2box"><div class="tip" id="tip2"></div></div>
+    <div class="legend">
+      <span class="it"><span class="sw" style="border-color:var(--accent)"></span>芯芯實測</span>
+      <span class="it"><span class="sw dash" style="border-color:var(--blue)"></span>情境 A:維持目前百分位</span>
+      <span class="it"><span class="sw dash" style="border-color:var(--ochre)"></span>情境 B:追趕到遺傳中線</span>
+      <span class="it"><span class="sw fill" style="background:var(--gene)"></span>遺傳身高範圍 155.5–168.5</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="tbl-wrap">
+      <table aria-label="各歲數預估身高表">
+        <thead><tr>
+          <th>年齡</th><th>情境 A<br>維持軌跡</th><th>情境 B<br>持續追趕</th><th>參考:同齡中位數</th>
+        </tr></thead>
+        <tbody id="ptable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="body">兩種情境的意思:<b>情境 A</b> 假設她從現在起就停在目前的百分位(約 P5)走完青春期,成年約 <b>152 cm</b>;<b>情境 B</b> 假設這波追趕生長延續下去、逐步回到遺傳中線,成年約 <b>162 cm</b>。而骨齡報告給了關鍵的加分訊息 ——</p>
+
+  <div class="card" style="margin-top:14px;padding:18px 18px 8px">
+    <div style="margin-bottom:6px"><span class="pill">骨齡 X 光報告 · 2025/11/15</span></div>
+    <p class="body" style="margin-top:8px">手部 X 光以 Greulich-Pyle 法判讀:<b>估計骨齡 7 歲 6 個月</b>,當時實際年齡 8 歲 5 個月,數字上差約 11 個月。放射科正式結論是「<b>骨齡與實際年齡相符</b>」(在正常範圍內),建議每 3–6 個月定期追蹤。就數字面來看,這對預估有三層參考意義:</p>
+    <p class="body">1. <b>她其實沒有排在那麼後面。</b>用骨齡(而不是出生年齡)對照身高,檢查當時 118.1 cm 落在 <b>P12</b> 左右、換算到現在約 <b>P19</b> —— 跟診所用台灣曲線評的 P10–15 相互印證。前面圖上貼著帶子下緣,只是因為她的「身體時鐘」走得比較慢。</p>
+    <p class="body">2. <b>生長時間比同齡多出約一年。</b>骨齡慢,代表生長板關閉得晚、青春期的長高窗口往後延。</p>
+    <p class="body">3. <b>情境 A 是低估。</b>把骨齡差算進去,「維持軌跡」的成年落點會從 152 上修到約 <b>156–158 cm</b>,已經進入遺傳範圍;情境 B 的 <b>162 cm</b> 也因此更有機會達成,甚至再高一些。</p>
+    <p class="body" style="font-size:13px;color:var(--ink2)">※ 以上三點是依報告數字做的家庭參考解讀;骨齡的正式判讀與追蹤,以門診醫師為準。</p>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>三、遺傳身高怎麼看</h2>
+  <div class="card gene-card">
+    <div><span class="pill">Target Height</span></div>
+    <div style="font-size:15px">爸爸 180 cm、媽媽 157 cm → 遺傳目標 <b style="color:var(--accent);font-size:20px">162 cm</b></div>
+    <div style="font-size:13px;color:var(--ink2)">(180 + 157 − 13) ÷ 2 = 162,一般落在目標 ±6.5 cm 內,即 155.5 ~ 168.5 cm</div>
+    <div class="gene-bar" id="genebar"></div>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>四、現在最值得做的四件事</h2>
+  <p class="lede">照顧好這些,就是在幫情境 B 加分:</p>
+  <div class="care">
+    <div class="item"><div class="t">🌙 睡眠</div><div class="d">每晚 9:30 前上床 —— 生長激素在深睡期分泌最多,睡眠是最便宜的長高藥。</div></div>
+    <div class="item"><div class="t">🏀 跳躍運動</div><div class="d">跳繩、籃球、羽球,每天累積 30 分鐘以上的垂直刺激。</div></div>
+    <div class="item"><div class="t">🥛 蛋白質與鈣</div><div class="d">牛奶、雞蛋、豆漿補足;精緻糖要控制,避免推快骨齡。</div></div>
+    <div class="item"><div class="t">🩺 骨齡追蹤</div><div class="d">2025/11 已照:骨齡慢 11 個月,屬正常。醫囑每 3–6 個月追蹤,距上次已 8 個月,可以安排回診了。</div></div>
+  </div>
+</section>
+
+<section class="sect">
+  <details>
+    <summary>附:完整 20 筆量測明細(點開)</summary>
+    <div class="card" style="margin-top:10px">
+      <div class="tbl-wrap">
+        <table aria-label="完整量測明細">
+          <thead><tr><th>日期</th><th>身高 cm</th><th>體重 kg</th><th>百分位(CDC)</th></tr></thead>
+          <tbody id="mtable"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</section>
+
+<footer>
+  <p>資料來源:學校健檢(小一上~小三上)+ 診所追蹤(2025/11 起)+ 骨齡 X 光報告(2025/11/15,G-P 法);百分位與預估以美國 CDC 2000 女孩身高曲線(LMS 法)計算。</p>
+  <p>最後更新:2026/07/25 · 有新的量測記錄後,這一頁會直接更新、網址不變。</p>
+  <p>預估僅供家庭參考,實際生長請以兒童內分泌科醫師評估為準。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+// ---- 數據 ----
+// 實測:[標籤, 年齡, 身高, 體重, CDC百分位]
+var MEAS=[
+["2023/10 小一上",6.42,109.3,18.2,"P5.1"],["2024/03 小一下",6.84,111.4,18.9,"P4.1"],
+["2024/10 小二上",7.42,113.1,19.3,"P2.0"],["2025/03 小二下",7.84,115.5,20.3,"P2.2"],
+["2025/10 小三上",8.42,117.9,21.0,"P1.8"],["2025/11/21",8.53,118.1,21.4,"P1.6"],
+["2025/11/28",8.55,119.0,21.6,"P2.2"],["2025/12/05",8.57,119.4,22.0,"P2.6"],
+["2025/12/12",8.58,119.8,21.9,"P3.0"],["2025/12/27",8.63,120.4,22.4,"P3.4"],
+["2026/01/10",8.66,120.1,22.4,"P2.9"],["2026/01/24",8.70,120.5,22.6,"P3.2"],
+["2026/02/06",8.74,120.7,23.0,"P3.2"],["2026/03/20",8.85,121.0,22.4,"P3.0"],
+["2026/04/06",8.90,121.4,22.3,"P3.2"],["2026/04/25",8.95,122.0,22.1,"P3.7"],
+["2026/05/16",9.01,122.0,22.7,"P3.3"],["2026/06/07",9.07,122.8,23.3,"P4.1"],
+["2026/07/04",9.14,123.5,24.1,"P4.8"],["2026/07/25",9.20,124.0,23.1,"P5.2"]];
+// CDC 女孩百分位:[age,P3,P10,P25,P50,P75,P90,P97]
+var PCT=[[5.54,102.6,105.3,108.2,111.5,114.9,118.1,121.3],[5.79,104.2,107.0,109.9,113.3,116.7,120.0,123.3],[6.04,105.8,108.6,111.6,115.0,118.6,121.9,125.3],[6.29,107.3,110.2,113.3,116.7,120.4,123.7,127.2],[6.54,108.9,111.8,114.9,118.4,122.1,125.6,129.1],[6.79,110.4,113.4,116.5,120.1,123.9,127.4,130.9],[7.04,111.9,114.9,118.1,121.8,125.6,129.1,132.7],[7.29,113.3,116.4,119.6,123.4,127.2,130.8,134.5],[7.54,114.7,117.8,121.1,124.9,128.8,132.5,136.2],[7.79,116.0,119.2,122.5,126.4,130.4,134.1,137.8],[8.04,117.3,120.5,123.9,127.8,131.9,135.6,139.4],[8.29,118.5,121.8,125.3,129.2,133.3,137.1,140.9],[8.54,119.7,123.0,126.5,130.6,134.7,138.5,142.4],[8.79,120.8,124.2,127.8,131.9,136.1,140.0,143.9],[9.04,121.9,125.3,129.0,133.1,137.4,141.4,145.4],[9.29,122.9,126.5,130.2,134.4,138.7,142.7,146.8],[9.54,123.9,127.6,131.3,135.6,140.1,144.1,148.3],[9.79,124.9,128.7,132.5,136.9,141.4,145.6,149.7],[10.04,126.0,129.8,133.7,138.2,142.8,147.0,151.3],[10.29,127.0,130.9,135.0,139.6,144.3,148.6,152.9],[10.54,128.2,132.2,136.3,141.0,145.8,150.2,154.6],[10.79,129.4,133.5,137.8,142.6,147.5,151.9,156.3],[11.04,130.7,135.0,139.4,144.3,149.2,153.7,158.1],[11.29,132.2,136.6,141.1,146.0,151.0,155.5,160.0],[11.54,133.8,138.3,142.8,147.8,152.8,157.3,161.8],[11.79,135.6,140.1,144.7,149.7,154.7,159.1,163.5],[12.04,137.4,142.0,146.5,151.5,156.4,160.8,165.2],[12.29,139.3,143.8,148.3,153.2,158.1,162.4,166.7],[12.54,141.1,145.5,149.9,154.8,159.6,163.8,168.0],[12.79,142.8,147.1,151.4,156.1,160.9,165.1,169.2],[13.04,144.2,148.4,152.7,157.3,162.0,166.1,170.2],[13.29,145.5,149.6,153.8,158.4,162.9,167.0,171.1],[13.54,146.6,150.6,154.7,159.2,163.7,167.8,171.8],[13.79,147.4,151.4,155.4,159.9,164.4,168.4,172.4],[14.04,148.1,152.1,156.0,160.5,164.9,168.9,172.9],[14.29,148.7,152.6,156.5,160.9,165.4,169.4,173.3],[14.54,149.1,153.0,156.9,161.3,165.7,169.7,173.6],[14.79,149.5,153.3,157.3,161.6,166.0,170.0,173.9],[15.04,149.7,153.6,157.5,161.9,166.3,170.2,174.2],[15.29,150.0,153.8,157.7,162.1,166.5,170.4,174.3],[15.54,150.1,154.0,157.9,162.3,166.7,170.6,174.5],[15.79,150.3,154.2,158.1,162.4,166.8,170.8,174.7],[16.04,150.4,154.3,158.2,162.6,166.9,170.9,174.8],[16.29,150.5,154.4,158.3,162.7,167.0,171.0,174.9],[16.54,150.6,154.5,158.4,162.8,167.1,171.1,175.0],[16.79,150.7,154.6,158.5,162.9,167.2,171.2,175.0],[17.04,150.7,154.6,158.6,162.9,167.3,171.2,175.1],[17.29,150.8,154.7,158.6,163.0,167.4,171.3,175.2],[17.54,150.9,154.7,158.7,163.0,167.4,171.3,175.2],[17.79,150.9,154.8,158.7,163.1,167.5,171.4,175.2],[18.04,150.9,154.8,158.8,163.1,167.5,171.4,175.3],[18.29,151.0,154.9,158.8,163.2,167.5,171.5,175.3],[18.54,151.0,154.9,158.8,163.2,167.6,171.5,175.3]];
+// 預估:[age, 情境A, 情境B]
+var PROJ=[[9.2,124.0,124.0],[9.6,125.4,125.9],[10,127.1,128.2],[10.4,128.8,130.6],[10.8,130.8,133.2],[11.2,133.1,136.3],[11.6,135.8,139.6],[12,138.7,143.2],[12.4,141.6,146.7],[12.8,144.3,149.8],[13.2,146.5,152.4],[13.6,148.1,154.5],[14,149.3,156.2],[14.4,150.2,157.5],[14.8,150.8,158.6],[15.2,151.2,159.6],[15.6,151.5,160.4],[16,151.7,161.2],[16.4,151.9,161.4],[16.8,152.0,161.5],[17.2,152.1,161.6],[17.6,152.2,161.7],[18,152.2,161.8]];
+var TABLE=[[10,127.1,128.2,138.2],[11,131.9,134.7,144.3],[12,138.7,143.2,151.5],[13,145.4,151.2,157.3],[14,149.3,156.2,160.5],[15,151.0,159.1,161.9],[16,151.7,161.2,162.6],[17,152.0,161.6,162.9],[18,152.2,161.8,163.1]];
+
+var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();};
+var NS="http://www.w3.org/2000/svg";
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function lerp(arr,x,ci){ // arr rows sorted by [0]=age → 內插第 ci 欄
+  if(x<=arr[0][0])return arr[0][ci];
+  for(var i=0;i<arr.length-1;i++){
+    if(x>=arr[i][0]&&x<=arr[i+1][0]){
+      var t=(x-arr[i][0])/(arr[i+1][0]-arr[i][0]);
+      return arr[i][ci]+t*(arr[i+1][ci]-arr[i][ci]);
+    }
+  }
+  return arr[arr.length-1][ci];
+}
+
+function makeChart(opts){
+  var W=700,H=420,m={t:18,r:46,b:40,l:44};
+  var iw=W-m.l-m.r,ih=H-m.t-m.b;
+  var X=function(a){return m.l+iw*(a-opts.x0)/(opts.x1-opts.x0);};
+  var Y=function(h){return m.t+ih*(1-(h-opts.y0)/(opts.y1-opts.y0));};
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":opts.label});
+  // 格線 + Y 軸
+  for(var h=Math.ceil(opts.y0/opts.ystep)*opts.ystep;h<=opts.y1;h+=opts.ystep){
+    svg.appendChild(el("line",{x1:m.l,x2:W-m.r,y1:Y(h),y2:Y(h),stroke:css("--grid"),"stroke-width":1}));
+    var ty=el("text",{x:m.l-8,y:Y(h)+4,"text-anchor":"end","font-size":11,fill:css("--muted")});
+    ty.textContent=h; svg.appendChild(ty);
+  }
+  for(var a=Math.ceil(opts.x0);a<=opts.x1;a+=opts.xstep){
+    var tx=el("text",{x:X(a),y:H-m.b+22,"text-anchor":"middle","font-size":11,fill:css("--muted")});
+    tx.textContent=a+" 歲"; svg.appendChild(tx);
+  }
+  svg.appendChild(el("line",{x1:m.l,x2:W-m.r,y1:Y(opts.y0),y2:Y(opts.y0),stroke:css("--line"),"stroke-width":1}));
+  return {svg:svg,X:X,Y:Y,W:W,H:H,m:m};
+}
+function poly(pts){return pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");}
+function bandPath(c,rows,lo,hi,x0,x1){
+  var up=[],dn=[];
+  rows.forEach(function(r){ if(r[0]>=x0&&r[0]<=x1){ up.push([c.X(r[0]),c.Y(r[hi])]); dn.unshift([c.X(r[0]),c.Y(r[lo])]); }});
+  return poly(up)+" "+dn.map(function(p){return "L"+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ")+" Z";
+}
+function lab(svg,x,y,txt,color,anchor,size){
+  var t=el("text",{x:x,y:y,"font-size":size||11,fill:color,"text-anchor":anchor||"start","font-weight":600});
+  t.textContent=txt; svg.appendChild(t); return t;
+}
+
+// ---- 圖 1:成長曲線 ----
+(function(){
+  var c=makeChart({x0:6.1,x1:9.65,y0:104,y1:136,xstep:1,ystep:5,label:"芯芯身高成長曲線,疊在同齡女孩百分位帶上"});
+  var box=document.getElementById("c1box"),tip=document.getElementById("tip1");
+  var X0=6.1,X1=9.55;
+  c.svg.appendChild(el("path",{d:bandPath(c,PCT,1,7,X0,X1),fill:css("--band1")}));
+  c.svg.appendChild(el("path",{d:bandPath(c,PCT,2,6,X0,X1),fill:css("--band2")}));
+  c.svg.appendChild(el("path",{d:bandPath(c,PCT,3,5,X0,X1),fill:css("--band3")}));
+  // P50 虛線
+  var p50=PCT.filter(function(r){return r[0]>=X0&&r[0]<=X1;}).map(function(r){return [c.X(r[0]),c.Y(r[4])];});
+  c.svg.appendChild(el("path",{d:poly(p50),fill:"none",stroke:css("--muted"),"stroke-width":1.5,"stroke-dasharray":"5 5"}));
+  // 帶標籤(左緣內側,避免超出 y 軸範圍)
+  lab(c.svg,c.X(6.18),c.Y(lerp(PCT,6.25,7))-5,"P97",css("--muted"));
+  lab(c.svg,c.X(6.18),c.Y(lerp(PCT,6.25,4))-5,"P50",css("--muted"));
+  lab(c.svg,c.X(6.18),c.Y(lerp(PCT,6.25,1))+13,"P3",css("--muted"));
+  // 芯芯線
+  var pts=MEAS.map(function(d){return [c.X(d[1]),c.Y(d[2])];});
+  c.svg.appendChild(el("path",{d:poly(pts),fill:"none",stroke:css("--accent"),"stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  MEAS.forEach(function(d,i){
+    var last=i===MEAS.length-1;
+    c.svg.appendChild(el("circle",{cx:c.X(d[1]),cy:c.Y(d[2]),r:last?5:3,fill:css("--accent"),stroke:css("--card"),"stroke-width":last?2.5:1.5}));
+  });
+  var lastM=MEAS[MEAS.length-1];
+  lab(c.svg,c.X(lastM[1])-8,c.Y(lastM[2])-12,"124.0 cm",css("--accent"),"end",13);
+  lab(c.svg,c.X(MEAS[0][1]),c.Y(MEAS[0][2])+20,"小一入學 109.3",css("--accent"),"start",11);
+  box.insertBefore(c.svg,tip);
+  hover(box,c.svg,tip,MEAS.map(function(d){return {x:c.X(d[1]),y:c.Y(d[2]),html:d[0]+"<br><b>"+d[2].toFixed(1)+" cm</b> · "+d[4]};}));
+})();
+
+// ---- 圖 2:預估 ----
+(function(){
+  var c=makeChart({x0:8.3,x1:18.7,y0:112,y1:176,xstep:2,ystep:10,label:"芯芯身高預估曲線至 18 歲,兩種情境"});
+  var box=document.getElementById("c2box"),tip=document.getElementById("tip2");
+  var X0=8.4,X1=18.54;
+  // 全域百分位外帶(極淡,給座標感)
+  c.svg.appendChild(el("path",{d:bandPath(c,PCT,1,7,X0,X1),fill:css("--band1")}));
+  // 遺傳範圍帶(15 歲起)
+  var g=el("rect",{x:c.X(15),y:c.Y(168.5),width:c.X(X1)-c.X(15),height:c.Y(155.5)-c.Y(168.5),fill:css("--gene"),rx:4});
+  c.svg.appendChild(g);
+  c.svg.appendChild(el("line",{x1:c.X(15),x2:c.X(X1),y1:c.Y(162),y2:c.Y(162),stroke:css("--muted"),"stroke-width":1.2,"stroke-dasharray":"2 4"}));
+  lab(c.svg,c.X(15)+6,c.Y(168.5)+14,"遺傳範圍",css("--ink2"),"start",11);
+  // 情境線
+  var pA=PROJ.map(function(r){return [c.X(r[0]),c.Y(r[1])];});
+  var pB=PROJ.map(function(r){return [c.X(r[0]),c.Y(r[2])];});
+  c.svg.appendChild(el("path",{d:poly(pB),fill:"none",stroke:css("--ochre"),"stroke-width":2.2,"stroke-dasharray":"7 5","stroke-linecap":"round"}));
+  c.svg.appendChild(el("path",{d:poly(pA),fill:"none",stroke:css("--blue"),"stroke-width":2.2,"stroke-dasharray":"7 5","stroke-linecap":"round"}));
+  // 實測尾巴
+  var hist=MEAS.filter(function(d){return d[1]>=8.4;});
+  var hp=hist.map(function(d){return [c.X(d[1]),c.Y(d[2])];});
+  c.svg.appendChild(el("path",{d:poly(hp),fill:"none",stroke:css("--accent"),"stroke-width":2.5,"stroke-linecap":"round"}));
+  c.svg.appendChild(el("circle",{cx:c.X(9.20),cy:c.Y(124),r:5,fill:css("--accent"),stroke:css("--card"),"stroke-width":2.5}));
+  lab(c.svg,c.X(9.2)-6,c.Y(124)-12,"現在 124",css("--accent"),"start",12);
+  // 終點直接標籤
+  lab(c.svg,c.X(18)-4,c.Y(152.2)+18,"A ≈ 152",css("--blue"),"end",12.5);
+  lab(c.svg,c.X(18)-4,c.Y(161.8)-8,"B ≈ 162",css("--ochre"),"end",12.5);
+  box.insertBefore(c.svg,tip);
+  var hpts=PROJ.filter(function(r){return r[0]>9.3;}).map(function(r){
+    return {x:c.X(r[0]),y:(c.Y(r[1])+c.Y(r[2]))/2,
+      html:r[0].toFixed(1)+" 歲<br><b style='color:#7fb0f0'>A "+r[1].toFixed(1)+"</b> / <b style='color:#e0b060'>B "+r[2].toFixed(1)+"</b> cm"};
+  });
+  hover(box,c.svg,tip,hpts);
+})();
+
+// ---- 遺傳範圍條 ----
+(function(){
+  var host=document.getElementById("genebar");
+  var W=640,H=54,L=145,R=185;
+  var X=function(v){return (v-L)/(R-L)*(W-40)+20;};
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"遺傳身高範圍示意"});
+  svg.appendChild(el("line",{x1:20,x2:W-20,y1:30,y2:30,stroke:css("--line"),"stroke-width":2}));
+  svg.appendChild(el("rect",{x:X(155.5),y:22,width:X(168.5)-X(155.5),height:16,rx:8,fill:css("--band3")}));
+  svg.appendChild(el("line",{x1:X(162),x2:X(162),y1:16,y2:44,stroke:css("--accent"),"stroke-width":2.5}));
+  lab(svg,X(162),12,"162 目標",css("--accent"),"middle",11.5);
+  lab(svg,X(155.5),52,"155.5",css("--ink2"),"middle",11);
+  lab(svg,X(168.5),52,"168.5",css("--ink2"),"middle",11);
+  lab(svg,X(157),12,"媽媽 157",css("--muted"),"middle",10.5);
+  svg.appendChild(el("line",{x1:X(157),x2:X(157),y1:24,y2:36,stroke:css("--muted"),"stroke-width":1.2,"stroke-dasharray":"2 2"}));
+  host.appendChild(svg);
+})();
+
+// ---- 表格 ----
+(function(){
+  var tb=document.getElementById("ptable");
+  TABLE.forEach(function(r){
+    var tr=document.createElement("tr");
+    if(r[0]===18)tr.className="hl";
+    tr.innerHTML="<td>"+r[0]+" 歲</td><td class='a'>"+r[1].toFixed(1)+"</td><td class='b'>"+r[2].toFixed(1)+"</td><td style='color:var(--muted)'>"+r[3].toFixed(1)+"</td>";
+    tb.appendChild(tr);
+  });
+  var mb=document.getElementById("mtable");
+  MEAS.forEach(function(d){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+d[0]+"</td><td>"+d[2].toFixed(1)+"</td><td>"+d[3].toFixed(1)+"</td><td>"+d[4]+"</td>";
+    mb.appendChild(tr);
+  });
+})();
+
+// ---- Hover / touch tooltip ----
+function hover(box,svg,tip,pts){
+  function show(clientX,clientY){
+    var r=svg.getBoundingClientRect();
+    var sx=(clientX-r.left);
+    var best=null,bd=1e9;
+    var scale=r.width/svg.viewBox.baseVal.width;
+    pts.forEach(function(p){var d=Math.abs(p.x*scale-sx);if(d<bd){bd=d;best=p;}});
+    if(!best||bd>60){hide();return;}
+    tip.innerHTML=best.html;
+    tip.style.left=(best.x*scale)+"px";
+    tip.style.top=(best.y*scale)+"px";
+    tip.style.opacity=1;
+  }
+  function hide(){tip.style.opacity=0;}
+  box.addEventListener("mousemove",function(e){show(e.clientX,e.clientY);});
+  box.addEventListener("mouseleave",hide);
+  box.addEventListener("touchstart",function(e){show(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  box.addEventListener("touchmove",function(e){show(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  box.addEventListener("touchend",function(){setTimeout(hide,1800);});
+}
+})();
+</script>
+</html>
